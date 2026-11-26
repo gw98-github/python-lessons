@@ -1,0 +1,23 @@
+{
+  "cursor.cpp.enable": false,
+  "editor.inlineSuggest.enabled": false,
+  "editor.quickSuggestions": {
+    "other": "off",
+    "comments": "off",
+    "strings": "off"
+  },
+  "editor.suggestOnTriggerCharacters": false,
+  "editor.tabCompletion": "off",
+  "editor.formatOnSave": false,
+  "files.associations": {
+    "*.py": "python"
+  },
+  "python.venvPath": "${workspaceFolder}/workspace/01-junior",
+  "python.defaultInterpreterPath": "${workspaceFolder}/workspace/01-junior/J03/.venv/Scripts/python.exe",
+  "python.languageServer": "Pylance",
+  "python.analysis.typeCheckingMode": "off",
+  "[python]": {
+    "editor.semanticHighlighting.enabled": true,
+    "editor.bracketPairColorization.enabled": true
+  }
+}
