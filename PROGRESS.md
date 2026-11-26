@@ -27,7 +27,7 @@ Copy the status legend: `[ ]` not started · `[~]` in progress · `[x]` done · 
 - [X] J02 — Project layout and dependencies
 - [X] J03 — First JSON HTTP API
 - [X] J04 — Routing and status codes
-- [ ] J05 — Request body and validation (by hand first)
+- [X] J05 — Request body and validation (by hand first)
 - [ ] J06 — Persistence without an ORM
 - [ ] J07 — REST CRUD resource
 - [ ] J08 — SQL database + simple queries
