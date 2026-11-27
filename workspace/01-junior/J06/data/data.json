@@ -1,0 +1,24 @@
+{
+    "users": [
+        {
+            "id": 2,
+            "name": "Josh"
+        },
+        {
+            "id": "cc9db424-cea2-4357-a4ca-ba5cf9e5b27d",
+            "name": "dupa"
+        },
+        {
+            "id": "bbc6d554-b701-4036-ba45-aea057add4b8",
+            "name": "dupa"
+        },
+        {
+            "id": "d9e03994-787d-4fc2-8a6c-7e1d586dbdfa",
+            "name": "dupa"
+        },
+        {
+            "id": "290d380b-5be7-4cfd-9df8-f1e834a43079",
+            "name": "PatchMe"
+        }
+    ]
+}

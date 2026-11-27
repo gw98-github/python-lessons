@@ -20,7 +20,7 @@ You already know how to build software. This path is about **Python**, **HTTP AP
 
 | Level | Folder | Goal |
 |-------|--------|------|
-| Junior | `01-junior/` | Language, first API, CRUD, DB touch, auth basics |
+| Junior | `01-junior/` | HTTP + FastAPI, then **interview auth** (tokens, hashing, JWT, RBAC) |
 | Mid | `02-mid/` | Structure, validation, async option, cache, jobs, Docker |
 | Senior | `03-senior/` | Design, scale, reliability, security depth, system design |
 
@@ -28,7 +28,8 @@ You already know how to build software. This path is about **Python**, **HTTP AP
 
 ```
 workspace/
-  01-junior/    ← your experiments per task
+  interview-challenges/  ← J07+ interview specs (recommended)
+  01-junior/    ← earlier tasks J01–J05
   02-mid/
   03-senior/
   capstone/     ← multi-week builds (briefs in projects/)

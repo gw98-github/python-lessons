@@ -1,24 +1,32 @@
-# Junior capstone — Personal task API
+# Junior capstone — Auth API (interview portfolio)
 
 **Duration:** ~3–5 evenings.
 
-**Story:** A minimal "tasks" or "todos" backend for one user (multi-user optional bonus).
+**Story:** One FastAPI service that combines **J07–J12** into a demo you can walk through in an interview.
 
 **Must have:**
 
-- Register, login, protected task routes.
-- Task fields: title, done flag, created time (you pick types and format).
-- SQL persistence.
-- Consistent error JSON.
-- Env-based config.
+- Token issue / verify / revoke **or** JWT login (clear which).
+- Register + password hash + login.
+- At least one **protected** resource (notes or todos).
+- `401` vs `403` used consistently.
+- Rate limit on login (J12).
+- In-memory storage is OK; optional SQLite bonus.
 
 **Must not:**
 
 - Copy a tutorial repo wholesale.
-- Skip auth on write operations.
+- Return passwords or raw hashes in API responses.
 
-**Demo:** Record a 3-minute screen-less script: curl sequence from empty DB to logged-in CRUD.
+**Demo script (curl, ~5 minutes):**
 
-**Interview packaging:** One paragraph in KNOWLEDGE.md: "I built X using Y because Z."
+1. Register two users.
+2. Login → get token.
+3. Create and list owned resource.
+4. Prove second user cannot access first user's resource (`403` or empty scope).
+5. Revoke token or wait for expiry → `401`.
+6. Trigger rate limit on login → `429`.
 
-**Workspace:** `workspace/capstone/junior-task-api/` (or your slug).
+**Interview packaging:** One paragraph in KNOWLEDGE.md + link to GitHub folder.
+
+**Workspace:** `workspace/capstone/auth-api/` (single folder — stop copying J04/J06 per task).

@@ -11,9 +11,9 @@ Copy the status legend: `[ ]` not started · `[~]` in progress · `[x]` done · 
 ### One-week crash (optional — see `WEEK-CRASH.md`)
 
 - [ ] D1 J01–J04
-- [ ] D2 J05, J07, J08 (J06 deferred)
-- [ ] D3 J09–J12
-- [ ] D4 M01–M03
+- [ ] D2 J05 (done) + J07 token service
+- [ ] D3 J08–J10 auth
+- [ ] D4 J11–J12 + J13 capstone start (M01 deferred until auth track done)
 - [ ] D5 M04–M07
 - [ ] D6 M11, M12 (+ S01 optional)
 - [ ] D7 S10 + J-INT + M-INT + drills
@@ -28,13 +28,13 @@ Copy the status legend: `[ ]` not started · `[~]` in progress · `[x]` done · 
 - [X] J03 — First JSON HTTP API
 - [X] J04 — Routing and status codes
 - [X] J05 — Request body and validation (by hand first)
-- [ ] J06 — Persistence without an ORM
-- [ ] J07 — REST CRUD resource
-- [ ] J08 — SQL database + simple queries
-- [ ] J09 — Configuration and environments
-- [ ] J10 — Errors and API error shape
-- [ ] J11 — Authentication (register + login)
-- [ ] J12 — Protecting routes
+- [X] J06 — Persistence without an ORM (optional; skip if going interview auth track)
+- [ ] J07 — Token verification service (interview)
+- [ ] J08 — Password hashing + register/login
+- [ ] J09 — Bearer auth + protected resources
+- [ ] J10 — JWT or signed access tokens
+- [ ] J11 — Authorization (RBAC-lite)
+- [ ] J12 — Rate limiting on login
 - [ ] J13 — Junior capstone (brief in `projects/01-junior-capstone.md`)
 - [ ] J-INT — Junior interview self-check (`01-junior/interview-self-check.md`)
 

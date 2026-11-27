@@ -19,13 +19,17 @@ Answer out loud without code. If stuck, revisit the linked task — do not memor
 
 ## Data & security
 
-10. Parameterized queries — one-sentence explanation.
-11. Why hash passwords — what goes wrong with SHA256 alone?
-12. JWT vs session cookie — trade-off sketch (no need to be expert yet).
+10. Why hash passwords — what goes wrong with SHA256 alone?
+11. Opaque token (J07) vs JWT (J10) — trade-offs.
+12. Authentication vs authorization — your J09 vs J11 example.
+13. TTL and `expires_at` — how do you check “active” on GET /tokens?
+14. What does `401` vs `403` mean on your API?
+15. Rate limit in memory — what breaks with two server processes?
 
 ## Practical
 
-13. How do you run your app locally from a clean clone?
-14. Debug one failing request — what tools (curl, logs, db client)?
+16. How do you run your app locally from a clean clone?
+17. Debug one failing request — what tools (curl, logs, db client)?
+18. Demo J07 or capstone in under 5 minutes with curl.
 
-**Pass criterion:** 12+ confident answers with a real example from your workspace tasks.
+**Pass criterion:** 14+ confident answers with a real example from J07–J12 or capstone.

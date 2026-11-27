@@ -5,3 +5,9 @@ def read_json(file_path):
         data = json.load(file)
 
     return data
+
+def write_to_json(file_path, body):
+    with open(file_path, "w") as file:
+        json.dump(body,file, indent=4)
+
+    return body

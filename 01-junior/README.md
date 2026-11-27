@@ -1,7 +1,13 @@
 # Level 01 — Junior backend (Python)
 
-You are proving: **language fluency**, **HTTP + REST habits**, **simple persistence**, **basic auth**.
+**J01–J05:** HTTP, FastAPI habits, validation.
 
-Tasks live in `tasks/`. Work in `workspace/01-junior/`.
+**J06:** Optional file/SQLite persistence (skip if you are on the interview auth track).
 
-Finish `interview-self-check.md` orally before calling junior done — even if you are senior elsewhere, interviews still ask these.
+**J07–J12:** Interview-style challenges — tokens, TTL, hashing, JWT/Bearer, RBAC, rate limits. Specs read like take-home tasks.
+
+**More challenges:** `INTERVIEW-CHALLENGES-BANK.md`.
+
+Work in **`workspace/interview-challenges/`** or one capstone folder (`projects/01-junior-capstone.md`) — avoid new `J0x` copies for every task.
+
+Finish `interview-self-check.md` orally before calling junior done.
