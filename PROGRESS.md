@@ -29,7 +29,7 @@ Copy the status legend: `[ ]` not started · `[~]` in progress · `[x]` done · 
 - [X] J04 — Routing and status codes
 - [X] J05 — Request body and validation (by hand first)
 - [X] J06 — Persistence without an ORM (optional; skip if going interview auth track)
-- [ ] J07 — Token verification service (interview)
+- [X] J07 — Token verification service (interview)
 - [ ] J08 — Password hashing + register/login
 - [ ] J09 — Bearer auth + protected resources
 - [ ] J10 — JWT or signed access tokens

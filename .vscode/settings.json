@@ -12,8 +12,10 @@
   "files.associations": {
     "*.py": "python"
   },
-  "python.venvPath": "${workspaceFolder}/workspace/01-junior",
-  "python.defaultInterpreterPath": "${workspaceFolder}/workspace/01-junior/J03/.venv/Scripts/python.exe",
+  "python.venvPath": "${workspaceFolder}/workspace/01-junior/J07",
+  "python.analysis.diagnosticMode": "workspace",
+  "python.defaultInterpreterPath": "${workspaceFolder}/workspace/01-junior/J07/.venv/Scripts/python.exe",
+  "python.terminal.activateEnvironment": true,
   "python.languageServer": "Pylance",
   "python.analysis.typeCheckingMode": "off",
   "[python]": {
