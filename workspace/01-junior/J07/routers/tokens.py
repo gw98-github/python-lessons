@@ -66,3 +66,8 @@ def delete_token(token_id):
         "token_id": token_id,
         "revoked": True,
     }
+
+
+@router.get("/tokens")
+def get_tokens():
+    return tokens

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, status, HTTPException
+from fastapi import APIRouter, status, HTTPException, Header
 from pydantic import BaseModel, Field, ConfigDict
 from uuid import uuid4
 from argon2 import PasswordHasher
@@ -67,3 +67,39 @@ def login_user(user_data: User):
     tokens[new_token["token_id"]]=new_token
 
     return {"access_token": new_token["token_id"]}
+
+
+
+@router.get("/me")
+def get_me(authorization: str = Header()):
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Unauthorized",
+        )
+
+    _, token_id = authorization.split(" ", 1)
+
+    user_token = next(
+        (token for token in tokens.values() if token["token_id"] == token_id),
+        None
+    )
+
+    if user_token is None:
+        raise HTTPException(
+            status_code= 401,
+            detail="Unauthorized"
+        )
+
+    user = next(
+        (user for user in users.values() if user["username"] == user_token["username"]),
+        None
+    )
+
+    if user is None:
+        raise HTTPException(
+            status_code= 401,
+            detail="Unauthorized"
+        )
+
+    return {"username": user["username"]}
