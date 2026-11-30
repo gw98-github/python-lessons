@@ -1,6 +1,6 @@
 from fastapi import HTTPException
 
-def get_user_index(data, user_id: int):
+def get_user_index(data, user_id):
     user_index = next(
         (index for (index, user) in enumerate(data["users"]) if user["id"]==user_id),
         None

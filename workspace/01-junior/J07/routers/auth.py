@@ -10,6 +10,13 @@ ph = PasswordHasher()
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
+def find_user_by_username(username: str):
+    needle = username.casefold()
+    return next(
+        (u for u in users.values() if u["username"].casefold() == needle),
+        None,
+    )
+
 class User(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
@@ -21,10 +28,7 @@ class User(BaseModel):
 def register_user(user_data: User):
     user_id = str(uuid4())
 
-    duplicated_user = next(
-        (user for user in users.values() if user["username"] == user_data.username),
-        None
-    )
+    duplicated_user = find_user_by_username(user_data.username)
 
     if duplicated_user is not None:
         raise HTTPException(
@@ -43,10 +47,7 @@ def register_user(user_data: User):
 
 @router.post("/login")
 def login_user(user_data: User):
-    user = next(
-        (user for user in users.values() if user["username"] == user_data.username),
-        None
-    )
+    user = find_user_by_username(user_data.username)
 
     if user is None:
         raise HTTPException(
@@ -63,6 +64,7 @@ def login_user(user_data: User):
         )
 
     new_token = create_access_token(user_data.username)
+    new_token["user_id"] = user["id"]
 
     tokens[new_token["token_id"]]=new_token
 

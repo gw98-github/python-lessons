@@ -47,6 +47,7 @@ users = {
 400 - bad request
 422 - unprocessable content
 401 - Unauthorized
+403 - Forbidden
 409 - Conflict
 
 # Ściąga – najważniejsze metody
