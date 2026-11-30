@@ -5,10 +5,16 @@ from argon2 import PasswordHasher
 from services.tokens import create_access_token
 from storage.memory import tokens, users
 from argon2.exceptions import VerifyMismatchError
+from utils.get_env import get_jwtsecret
+import jwt
+import time
 
 ph = PasswordHasher()
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+
+jwt_ttl = 3600
+jwt_secret = get_jwtsecret()
 
 def find_user_by_username(username: str):
     needle = username.casefold()
@@ -63,45 +69,48 @@ def login_user(user_data: User):
             detail="Unauthorized"
         )
 
-    new_token = create_access_token(user_data.username)
-    new_token["user_id"] = user["id"]
-
-    tokens[new_token["token_id"]]=new_token
-
-    return {"access_token": new_token["token_id"]}
-
-
-
-@router.get("/me")
-def get_me(authorization: str = Header()):
-    if not authorization or not authorization.startswith("Bearer "):
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Unauthorized",
-        )
-
-    _, token_id = authorization.split(" ", 1)
-
-    user_token = next(
-        (token for token in tokens.values() if token["token_id"] == token_id),
-        None
+    now = int(time.time())
+    encoded = jwt.encode(
+        {"sub": user["id"], "iat": now, "exp": now + jwt_ttl},
+        jwt_secret,
+        algorithm="HS256"
     )
 
-    if user_token is None:
-        raise HTTPException(
-            status_code= 401,
-            detail="Unauthorized"
-        )
 
-    user = next(
-        (user for user in users.values() if user["username"] == user_token["username"]),
-        None
-    )
+    return {"access_token": encoded}
 
-    if user is None:
-        raise HTTPException(
-            status_code= 401,
-            detail="Unauthorized"
-        )
 
-    return {"username": user["username"]}
+
+# @router.get("/me")
+# def get_me(authorization: str = Header()):
+#     if not authorization or not authorization.startswith("Bearer "):
+#         raise HTTPException(
+#             status_code=status.HTTP_401_UNAUTHORIZED,
+#             detail="Unauthorized",
+#         )
+
+#     _, token_id = authorization.split(" ", 1)
+
+#     user_token = next(
+#         (token for token in tokens.values() if token["token_id"] == token_id),
+#         None
+#     )
+
+#     if user_token is None:
+#         raise HTTPException(
+#             status_code= 401,
+#             detail="Unauthorized"
+#         )
+
+#     user = next(
+#         (user for user in users.values() if user["username"] == user_token["username"]),
+#         None
+#     )
+
+#     if user is None:
+#         raise HTTPException(
+#             status_code= 401,
+#             detail="Unauthorized"
+#         )
+
+#     return {"username": user["username"]}

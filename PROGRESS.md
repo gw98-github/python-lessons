@@ -31,8 +31,8 @@ Copy the status legend: `[ ]` not started · `[~]` in progress · `[x]` done · 
 - [X] J06 — Persistence without an ORM (optional; skip if going interview auth track)
 - [X] J07 — Token verification service (interview)
 - [X] J08 — Password hashing + register/login
-- [ ] J09 — Bearer auth + protected resources
-- [ ] J10 — JWT or signed access tokens
+- [X] J09 — Bearer auth + protected resources
+- [X] J10 — JWT or signed access tokens
 - [ ] J11 — Authorization (RBAC-lite)
 - [ ] J12 — Rate limiting on login
 - [ ] J13 — Junior capstone (brief in `projects/01-junior-capstone.md`)

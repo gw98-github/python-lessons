@@ -1,7 +1,9 @@
 from fastapi import Header, HTTPException
 import time
-from storage.memory import tokens, users
+from storage.memory import users
 from typing import Optional, NoReturn
+import jwt
+from utils.get_env import get_jwtsecret
 
 def raise_unauthorized() -> NoReturn:
      raise HTTPException(status_code=401, detail="Unauthorized")
@@ -15,21 +17,27 @@ def get_current_user(authorization: Optional[str] = Header(default=None)):
         raise_unauthorized()
 
     header_token = parts[1]
-    token = tokens.get(header_token)
+    # token = tokens.get(header_token)
 
-    if token is None or token["revoked"] or token["expires_at"] < time.time():
-        raise_unauthorized()
-
-    user_id = token.get("user_id")
-    if user_id is None:
-        user = next(
-            (u for u in users.values() if u["username"] == token.get("username")),
-            None,
+    try:
+        token = jwt.decode(
+            header_token,
+            get_jwtsecret(),
+            algorithms=["HS256"],
+            options={"require": ["exp", "sub", "iat"]}
         )
-        if user is None:
-            raise_unauthorized()
-        user_id = user["id"]
-    elif users.get(user_id) is None:
+    except jwt.InvalidTokenError:
         raise_unauthorized()
+
+
+    user_id = token.get("sub")
+    if user_id is None:
+        raise_unauthorized()
+
+    user = users.get(user_id)
+    if user is None:
+        raise_unauthorized()
+
+    user_id = user["id"]
 
     return user_id
